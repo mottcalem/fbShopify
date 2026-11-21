@@ -20,11 +20,14 @@
       const filterParam = 'filter.p.m.custom.birlesik_kategori_filtresi';
       const collectionHandle = {{ collection.handle | json }};
       const baseCategoryByHandle = {
-        'quickfit-control': 'QuickFit Control',
-        'guc-ve-performans': 'QuickFit Control',
-        'quickfit-balance-narrow': 'QuickFit Balance Narrow',
-        'medikal-seviye-destek': 'QuickFit Balance Narrow',
-        'quickfit-balance': 'QuickFit Balance',
+        'smartfit-energy': 'SmartFit Energy',
+        'quickfit-control': 'SmartFit Energy',
+        'guc-ve-performans': 'SmartFit Energy',
+        'smartfit-destek': 'SmartFit Destek',
+        'quickfit-balance-narrow': 'SmartFit Destek',
+        'medikal-seviye-destek': 'SmartFit Destek',
+        'smartfit-konfor': 'SmartFit Konfor',
+        'quickfit-balance': 'SmartFit Konfor',
         'kosu-ve-toparlanma': 'Koşu ve Toparlanma',
         'kompresyon-coraplari': 'Koşu ve Toparlanma',
         'topuk-ve-taban-agrisi': 'Topuk ve Taban Ağrısı',
@@ -38,7 +41,7 @@
         'gunluk-performans': 'Günlük Performans',
         'spor-coraplari': 'Günlük Performans',
         'performans-ta4': 'Günlük Performans',
-        'gunluk-konfor': 'QuickFit Balance',
+        'gunluk-konfor': 'SmartFit Konfor',
         'ayak-bilegi': 'Ayak Bileği',
         'ayak-bilek-destegi-ve-kalf-koruyucu': 'Ayak Bileği',
         'ayak-bilegi-af7': 'Ayak Bileği',
@@ -60,9 +63,9 @@
       // başka bir kategori seçtiğinde sonuçlara eklenir.
       const hubBaseCategoriesByHandle = {
         'tabanliklar': [
-          'QuickFit Control',
-          'QuickFit Balance Narrow',
-          'QuickFit Balance'
+          'SmartFit Energy',
+          'SmartFit Destek',
+          'SmartFit Konfor'
         ],
         'destek-coraplari': [
           'Koşu ve Toparlanma',

@@ -15,12 +15,12 @@ function resolveRecommendations(areas, rules, activity) {
     });
   });
   const insoles = {
-    running: 'quickfit-balance-ortopedik-tabanlik',
-    football: 'quickfit-control-ortopedik-tabanlik',
-    'court-sports': 'quickfit-balance-ortopedik-tabanlik',
-    fitness: 'quickfit-balance-ortopedik-tabanlik',
-    cycling: 'quickfit-control-ortopedik-tabanlik',
-    outdoor: 'quickfit-balance-ortopedik-tabanlik'
+    running: 'smartfit-energy',
+    football: 'smartfit-energy',
+    'court-sports': 'smartfit-energy',
+    fitness: 'smartfit-konfor',
+    cycling: 'smartfit-energy',
+    outdoor: 'smartfit-destek'
   };
   if (Object.prototype.hasOwnProperty.call(insoles, activity)) {
     result.push({ handle: insoles[activity], areas: [], kind: 'insole' });

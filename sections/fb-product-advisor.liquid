@@ -356,7 +356,7 @@
     Ürün bilgileri, fiyatlar ve varyantlar Shopify'dan gelir; CSV fiyatları sabitlenmez.
     all_products: bu bölüm 16 benzersiz handle kullanır (sayfa sınırı 20).
   {% endcomment %}
-  {% assign advisor_handles = 'plantar-fasiit-corabi|basparmak-bunyon-koruma-corabi|halluks-valgus-basparmak-ateli|wp4-diyabet-saglik-corabi|af7-ayak-bilek-destegi|cs6-kalf-koruyucu|kompresyon-corabi|quadriceps-ust-bacak-destegi|os1st-ks7-diz-koruyucu-destek|el-bilek-destegi|tenisci-golfcu-dirsegi-destegi|epikondilit-dirsek-destegi|kol-destegi|seyahat-corabi|quickfit-balance-ortopedik-tabanlik|quickfit-control-ortopedik-tabanlik' | split: '|' %}
+  {% assign advisor_handles = 'plantar-fasiit-corabi|basparmak-bunyon-koruma-corabi|halluks-valgus-basparmak-ateli|wp4-diyabet-saglik-corabi|af7-ayak-bilek-destegi|cs6-kalf-koruyucu|kompresyon-corabi|quadriceps-ust-bacak-destegi|os1st-ks7-diz-koruyucu-destek|el-bilek-destegi|tenisci-golfcu-dirsegi-destegi|epikondilit-dirsek-destegi|kol-destegi|seyahat-corabi|smartfit-konfor|smartfit-energy|smartfit-destek' | split: '|' %}
   {% for advisor_handle in advisor_handles %}
     {% assign advisor_product = all_products[advisor_handle] %}
     {% if advisor_product != blank %}
