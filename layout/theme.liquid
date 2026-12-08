@@ -417,6 +417,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-NLR5B27');</script>
 <!-- End Google Tag Manager -->
+
+
+{% if request.page_type == 'cart' and cart.item_count > 0 %}
+  {% unless request.design_mode %}
+    <script>
+      window.location.replace('/checkout');
+    </script>
+  {% endunless %}
+{% endif %}
+
   </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
