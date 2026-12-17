@@ -1,268 +1,237 @@
-/* ====================================
-   SMARTFIT QUIZ
-   ==================================== */
+(() => {
+  function initSmartFit() {
+    const app = document.getElementById('smartfit-stand');
 
-#smartfit-stand .sf-quiz-inner,
-#smartfit-stand .sf-result-inner {
-  padding: 24px 20px 48px;
-  animation: sfFadeIn 0.3s ease;
-}
+    if (!app || app.dataset.initialized) return;
 
-@keyframes sfFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
+    app.dataset.initialized = 'true';
+
+    const home = app.querySelector('.sf-home');
+    const quiz = app.querySelector('.sf-quiz');
+    const result = app.querySelector('.sf-result');
+    const cart = app.querySelector('.sf-cart');
+
+    let answers = [];
+
+    const questions = [
+      {
+        title: "SmartFit'i en çok ne için kullanacaksın?",
+        options: [
+          'Günlük yürüyüş ve yaşam',
+          'Spor ve hareketli günler',
+          'Gün boyu ayakta çalışma',
+          'Daha belirgin destek ihtiyacı'
+        ]
+      },
+      {
+        title: 'Tabanlığından en çok ne beklersin?',
+        options: [
+          'Yumuşaklık ve konfor',
+          'Yastıklama ve destek dengesi',
+          'Daha güçlü kavis desteği'
+        ]
+      }
+    ];
+
+    function showScreen(screen) {
+      [home, quiz, result, cart].forEach(el => {
+        el.hidden = el !== screen;
+      });
+
+      window.scrollTo({
+        top: 0,
+        behavior: 'instant'
+      });
+    }
+
+    function startTest() {
+      answers = [];
+      renderQuestion(0);
+    }
+
+    function renderQuestion(index) {
+      const question = questions[index];
+
+      showScreen(quiz);
+
+      quiz.innerHTML = `
+        <div class="sf-quiz-wrapper">
+
+          <div class="sf-quiz-top">
+
+            <button type="button" class="sf-back">
+              ← Geri
+            </button>
+
+            <span>Soru ${index + 1} / 2</span>
+
+          </div>
+
+          <div class="sf-progress">
+            <div style="width:${(index + 1) * 50}%"></div>
+          </div>
+
+          <div class="sf-quiz-heading">
+            <h1>Sana uygun SmartFit'i bulalım.</h1>
+            <p>2 kısa soruyla başlayalım.</p>
+          </div>
+
+          <h2 tabindex="-1">${question.title}</h2>
+
+          <div class="sf-options">
+            ${question.options.map((option, i) => `
+              <button
+                type="button"
+                class="sf-option"
+                data-answer="${i}">
+                <span class="sf-radio"></span>
+                <span>${option}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <p class="sf-disclaimer">
+            Bu öneri tıbbi bir değerlendirme değildir.
+          </p>
+
+        </div>
+      `;
+
+      quiz.querySelector('h2').focus({ preventScroll: true });
+
+      quiz.querySelector('.sf-back').onclick = () => {
+        if (index === 0) {
+          showScreen(home);
+        } else {
+          renderQuestion(index - 1);
+        }
+      };
+
+      quiz.querySelectorAll('.sf-option').forEach(button => {
+        button.onclick = () => {
+          answers[index] = Number(button.dataset.answer);
+
+          button.classList.add('selected');
+
+          quiz.querySelectorAll('button').forEach(el => {
+            el.disabled = true;
+          });
+
+          setTimeout(() => {
+            if (index === 0) {
+              renderQuestion(1);
+            } else {
+              showResult();
+            }
+          }, 250);
+        };
+      });
+    }
+
+    function getRecommendation() {
+      const matrix = [
+        ['konfor', 'konfor', 'destek'],
+        ['energy', 'energy', 'destek'],
+        ['konfor', 'energy', 'destek'],
+        ['destek', 'destek', 'destek']
+      ];
+
+      return matrix[answers[0]][answers[1]];
+    }
+
+    function showResult() {
+      const model = getRecommendation();
+
+      const products = {
+        konfor: {
+          name: 'SmartFit Konfor',
+          description: 'Gün boyu yumuşaklık ve konfor.',
+          features: [
+            'Yumuşak yastıklama',
+            'Esnek kavis desteği',
+            'Günlük kullanım için'
+          ]
+        },
+        energy: {
+          name: 'SmartFit Energy',
+          description: 'Tempona eşlik eden denge.',
+          features: [
+            'Dinamik yastıklama',
+            'Dengeli kavis desteği',
+            'Spor ve hareketli günler için'
+          ]
+        },
+        destek: {
+          name: 'SmartFit Destek',
+          description: 'Her adımda güçlü destek.',
+          features: [
+            'Güçlü kavis desteği',
+            'Dengeli basış hissi',
+            'Belirgin destek arayanlar için'
+          ]
+        }
+      };
+
+      const product = products[model];
+
+      const image = app.querySelector(
+        `.sf-${model} .sf-card-image img`
+      );
+
+      showScreen(result);
+
+      result.innerHTML = `
+        <div class="sf-result-wrapper">
+
+          <h1>Sana uygun SmartFit'i bulduk!</h1>
+
+          <div class="sf-result-image"></div>
+
+          <h2>${product.name}</h2>
+
+          <p>${product.description}</p>
+
+          <ul>
+            ${product.features.map(feature =>
+              `<li>✓ ${feature}</li>`
+            ).join('')}
+          </ul>
+
+          <button type="button" class="sf-button sf-restart">
+            Testi Tekrarla
+          </button>
+
+          <button type="button" class="sf-back-home">
+            Diğer Modelleri Gör
+          </button>
+
+        </div>
+      `;
+
+      if (image) {
+        result.querySelector('.sf-result-image')
+          .appendChild(image.cloneNode(true));
+      }
+
+      result.dataset.model = model;
+
+      result.querySelector('.sf-restart').onclick = startTest;
+
+      result.querySelector('.sf-back-home').onclick = () => {
+        showScreen(home);
+
+        app.querySelector('#modeller').scrollIntoView({
+          behavior: 'smooth'
+        });
+      };
+    }
+
+    app.querySelectorAll('.sf-start-test').forEach(button => {
+      button.addEventListener('click', startTest);
+    });
   }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+  initSmartFit();
 
-#smartfit-stand .sf-quiz-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-
-#smartfit-stand .sf-back {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: transparent;
-  border: none;
-  padding: 6px 0;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  color: #192b33;
-  cursor: pointer;
-}
-
-#smartfit-stand .sf-back span {
-  font-size: 23px;
-  line-height: 1;
-}
-
-#smartfit-stand .sf-counter {
-  font-size: 14px;
-  font-weight: 600;
-  color: #365f70;
-}
-
-/* PROGRESS */
-
-#smartfit-stand .sf-progress {
-  height: 5px;
-  width: 100%;
-  border-radius: 20px;
-  background: #dfe6e6;
-  overflow: hidden;
-}
-
-#smartfit-stand .sf-progress-fill {
-  height: 100%;
-  background: #182f5d;
-  border-radius: 20px;
-  transition: width 0.3s ease;
-}
-
-/* HEADINGS */
-
-#smartfit-stand .sf-quiz-heading {
-  margin: 42px 0 38px;
-}
-
-#smartfit-stand .sf-quiz-heading h1,
-#smartfit-stand .sf-result-inner h1 {
-  color: #192b33;
-  font-size: 36px;
-  line-height: 1.13;
-  font-weight: 700;
-  letter-spacing: -1.8px;
-}
-
-#smartfit-stand .sf-quiz-heading h1 span,
-#smartfit-stand .sf-result-inner h1 span {
-  color: #365f70;
-}
-
-#smartfit-stand .sf-quiz-heading p {
-  margin-top: 12px;
-  font-size: 16px;
-  color: #52636b;
-}
-
-#smartfit-stand .sf-question h2 {
-  margin-bottom: 20px;
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.7px;
-}
-
-/* OPTIONS */
-
-#smartfit-stand .sf-options {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-#smartfit-stand .sf-option {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-
-  width: 100%;
-  min-height: 68px;
-  padding: 16px 18px;
-
-  background: #fff;
-  border: 1.5px solid #dfe5e5;
-  border-radius: 16px;
-
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: -0.35px;
-  line-height: 1.4;
-  text-align: left;
-  color: #192b33;
-
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-#smartfit-stand .sf-option:hover {
-  border-color: #365f70;
-  background: #f8fbfc;
-}
-
-#smartfit-stand .sf-option.is-selected {
-  border-color: #182f5d;
-  background: #edf2fa;
-}
-
-#smartfit-stand .sf-option:disabled {
-  opacity: 1;
-}
-
-#smartfit-stand .sf-radio {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 21px;
-  height: 21px;
-  flex-shrink: 0;
-  border: 1.5px solid #b8c6cc;
-  border-radius: 50%;
-}
-
-#smartfit-stand .is-selected .sf-radio {
-  border-color: #182f5d;
-}
-
-#smartfit-stand .is-selected .sf-radio::after {
-  content: "";
-  width: 11px;
-  height: 11px;
-  background: #182f5d;
-  border-radius: 50%;
-}
-
-#smartfit-stand .sf-disclaimer {
-  margin-top: 32px;
-  color: #68797e;
-  font-size: 12px;
-  line-height: 1.6;
-  text-align: center;
-}
-
-/* ====================================
-   SMARTFIT RESULT
-   ==================================== */
-
-#smartfit-stand .sf-result-inner h1 {
-  margin: 32px 0 24px;
-}
-
-#smartfit-stand .sf-result-image {
-  overflow: hidden;
-  border-radius: 22px;
-  margin-bottom: 24px;
-  background: #e4eeef;
-}
-
-#smartfit-stand .sf-result-image img {
-  width: 100%;
-  aspect-ratio: 1.55 / 1;
-  object-fit: cover;
-}
-
-#smartfit-stand .sf-result-inner h2 {
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: -1.3px;
-  line-height: 1.2;
-}
-
-#smartfit-stand .sf-result-subtitle {
-  margin-top: 8px;
-  font-size: 17px;
-  color: #365f70;
-}
-
-#smartfit-stand .sf-features {
-  list-style: none;
-  padding: 0;
-  margin: 22px 0;
-}
-
-#smartfit-stand .sf-features li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-  font-size: 15px;
-  color: #344b55;
-}
-
-#smartfit-stand .sf-features li::before {
-  content: "✓";
-  display: grid;
-  place-items: center;
-  width: 23px;
-  height: 23px;
-  border-radius: 50%;
-  background: #deede9;
-  color: #167765;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-#smartfit-stand .sf-other {
-  display: block;
-  width: 100%;
-  margin-top: 18px;
-  padding: 10px;
-  border: 0;
-  background: transparent;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: underline;
-  color: #365f70;
-  cursor: pointer;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #smartfit-stand *,
-  #smartfit-stand *::before,
-  #smartfit-stand *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
+  document.addEventListener('shopify:section:load', initSmartFit);
+})();
