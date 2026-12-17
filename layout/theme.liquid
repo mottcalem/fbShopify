@@ -443,7 +443,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       {%- render 'cart-drawer' -%}
     {%- endif -%}
 
-    {% sections 'header-group' %}
+{% unless template.name == 'page' and template.suffix == 'stand' %}
+  {% sections 'header-group' %}
+{% endunless %}
 
     <main
       id="MainContent"
@@ -455,7 +457,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       {{ content_for_layout }}
     </main>
 
-    {% sections 'footer-group' %}
+    {% unless template.name == 'page' and template.suffix == 'stand' %}
+  {% sections 'footer-group' %}
+{% endunless %}
 
     {% section 'fb-product-advisor' %}
 
