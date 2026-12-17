@@ -157,6 +157,34 @@
   <div class="sf-cart" hidden></div>
 
 </div>
+<script type="application/json" id="smartfit-products">
+{
+  {% assign sf_handles = 'smartfit-konfor,smartfit-energy,smartfit-destek' | split: ',' %}
+
+  {% for handle in sf_handles %}
+    {% assign product_data = all_products[handle] %}
+    {% assign model_key = handle | remove: 'smartfit-' %}
+
+    "{{ model_key }}": {
+      "title": {{ product_data.title | json }},
+      "url": {{ product_data.url | json }},
+      "variants": [
+        {% for variant in product_data.variants %}
+          {
+            "id": {{ variant.id | json }},
+            "title": {{ variant.title | json }},
+            "available": {{ variant.available | json }},
+            "price": {{ variant.price | json }},
+            "formattedPrice": {{ variant.price | money_with_currency | strip_html | json }}
+          }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    }{% unless forloop.last %},{% endunless %}
+
+  {% endfor %}
+}
+</script>
+
 
 {% schema %}
 {

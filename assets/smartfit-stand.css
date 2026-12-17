@@ -508,3 +508,113 @@ body:has(#smartfit-stand) #MainContent {
   color: #365f70;
   font-weight: 600;
 }
+
+/* SMARTFIT SIZE SELECTOR */
+
+#smartfit-stand .sf-size-section {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid #dce4e4;
+}
+
+#smartfit-stand .sf-size-section h3 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  margin-bottom: 16px;
+}
+
+#smartfit-stand .sf-size-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#smartfit-stand .sf-size-item {
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  border: 1.5px solid #d9e2e3;
+  border-radius: 12px;
+  background: #fff;
+  color: #192b33;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+#smartfit-stand .sf-size-item:hover:not(:disabled) {
+  border-color: #18335c;
+}
+
+#smartfit-stand .sf-size-item.selected {
+  background: #18335c;
+  color: #fff;
+  border-color: #18335c;
+}
+
+#smartfit-stand .sf-size-item:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+#smartfit-stand .sf-selection-info {
+  background: #e4eeeb;
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 18px;
+}
+
+#smartfit-stand .sf-selection-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #192b33;
+}
+
+#smartfit-stand .sf-selection-size {
+  font-size: 15px;
+  color: #365f70;
+  margin-top: 5px;
+}
+
+#smartfit-stand .sf-selection-price {
+  font-size: 21px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+#smartfit-stand .sf-size-note {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #65777e;
+  margin-top: 18px;
+}
+
+#smartfit-stand .sf-button:disabled {
+  background: #c6d0d5;
+  color: #52636b;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#smartfit-stand .sf-size-error {
+  font-size: 14px;
+  color: #b42318;
+  margin-top: 12px;
+}
+
+#smartfit-stand .sf-restart {
+  background: transparent;
+  color: #365f70;
+  margin-top: 12px;
+  min-height: 42px;
+  text-decoration: underline;
+}
+
+#smartfit-stand .sf-restart:hover {
+  background: transparent;
+  color: #18335c;
+}
