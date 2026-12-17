@@ -6,7 +6,73 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="">
     <link rel="canonical" href="{{ canonical_url }}">
+{% if template.name == 'page' and template.suffix == 'stand' %}
 
+<style>
+  shopify-forms-embed,
+  #shopify-forms-embed,
+  #forms-embed,
+  [data-forms-id*="forms-root"],
+  [id*="shopify-forms-embed"],
+  [id*="shopify-forms-app-embed"],
+  button[aria-label="Tavsiyelerimiz"],
+  [aria-label="%10 indirimi yakala"] {
+    display: none !important;
+    visibility: hidden !important;
+    animation: none !important;
+    transition: none !important;
+    pointer-events: none !important;
+  }
+</style>
+
+<script>
+(() => {
+  const hideWidget = (element) => {
+    if (!(element instanceof Element)) return;
+
+    const buttons = element.matches('button, [role="button"]')
+      ? [element]
+      : element.querySelectorAll('button, [role="button"]');
+
+    buttons.forEach(button => {
+      const text = button.textContent
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      if (
+        text.includes('Tavsiyelerimiz') ||
+        text.includes('%10 indirimi yakala')
+      ) {
+        button.style.setProperty('display', 'none', 'important');
+        button.style.setProperty('animation', 'none', 'important');
+      }
+    });
+  };
+
+  const observer = new MutationObserver(mutations => {
+    mutations.forEach(mutation => {
+      mutation.addedNodes.forEach(node => {
+        if (node.nodeType === 1) {
+          hideWidget(node);
+        }
+
+        const button = node.parentElement?.closest(
+          'button, [role="button"]'
+        );
+
+        if (button) hideWidget(button);
+      });
+    });
+  });
+
+  observer.observe(document.documentElement, {
+    childList: true,
+    subtree: true
+  });
+})();
+</script>
+
+{% endif %}
     {%- assign fb_noindex_collection = false -%}
 
 {%- if request.path contains '/collections/' and request.query_string != blank -%}
