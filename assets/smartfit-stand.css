@@ -1,0 +1,12 @@
+/* FootBalance SmartFit Stand */
+
+#smartfit-stand {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  box-sizing: border-box;
+  background: #f5f6f3;
+  min-height: 100vh;
+  color: #172a34;
+}
