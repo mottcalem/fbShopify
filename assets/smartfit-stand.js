@@ -409,3 +409,61 @@ addButton.addEventListener('click', async () => {
 
   document.addEventListener('shopify:section:load', initSmartFit);
 })();
+
+/* SmartFit sayfasına özel popup gizleme */
+
+(() => {
+  if (!document.getElementById('smartfit-stand')) return;
+
+  const observed = new WeakSet();
+
+  function hideWidgets(root) {
+    root.querySelectorAll('button, [role="button"]').forEach(el => {
+      const text = el.textContent.trim().replace(/\s+/g, ' ');
+
+      if (
+        text.includes('Tavsiyelerimiz') ||
+        text.includes('%10 indirimi yakala')
+      ) {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+
+    root.querySelectorAll('[role="dialog"], dialog').forEach(el => {
+      const text = el.textContent.replace(/\s+/g, ' ');
+
+      if (text.includes('%10 Hoş Geldin İndirimi')) {
+        const close = el.querySelector(
+          '[aria-label="Close"], [aria-label="Kapat"], ' +
+          '[aria-label="Close dialog"], [aria-label="Formu kapat"]'
+        );
+
+        if (close) {
+          close.click();
+        }
+      }
+    });
+
+    root.querySelectorAll('*').forEach(el => {
+      if (el.shadowRoot) observe(el.shadowRoot);
+    });
+  }
+
+  function observe(root) {
+    if (observed.has(root)) return;
+    observed.add(root);
+
+    const observer = new MutationObserver(() => {
+      hideWidgets(root);
+    });
+
+    observer.observe(root, {
+      childList: true,
+      subtree: true
+    });
+
+    hideWidgets(root);
+  }
+
+  observe(document.body);
+})();
