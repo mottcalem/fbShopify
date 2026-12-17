@@ -1,0 +1,72 @@
+{{ 'smartfit-stand.css' | asset_url | stylesheet_tag }}
+
+<script
+  src="{{ 'smartfit-stand.js' | asset_url }}"
+  defer="defer"
+></script>
+
+<div id="smartfit-stand">
+
+  <h1>FootBalance SmartFit</h1>
+
+  <p>Stand sayfası başarıyla oluşturuldu.</p>
+
+  <p data-js-status>JavaScript yükleniyor...</p>
+
+  <hr>
+
+  <h3>Shopify Ürün Kontrolü</h3>
+
+  {% assign handles = 'smartfit-konfor,smartfit-energy,smartfit-destek' | split: ',' %}
+
+  {% for handle in handles %}
+
+    {% assign smartfit_product = all_products[handle] %}
+
+    {% if smartfit_product != blank %}
+
+      <div style="margin-bottom: 24px;">
+
+        <strong>{{ smartfit_product.title | escape }}</strong>
+
+        <p>{{ smartfit_product.price | money }}</p>
+
+        <p>
+          Varyant sayısı:
+          {{ smartfit_product.variants.size }}
+        </p>
+
+        {% for variant in smartfit_product.variants %}
+          <div>
+            {{ variant.title | escape }} —
+            {% if variant.available %}
+              Stokta
+            {% else %}
+              Tükendi
+            {% endif %}
+          </div>
+        {% endfor %}
+
+      </div>
+
+    {% else %}
+
+      <p>Ürün bulunamadı: {{ handle | escape }}</p>
+
+    {% endif %}
+
+  {% endfor %}
+
+</div>
+
+{% schema %}
+{
+  "name": "SmartFit Stand",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SmartFit Stand"
+    }
+  ]
+}
+{% endschema %}
