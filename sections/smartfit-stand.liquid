@@ -1,68 +1,201 @@
 {{ 'smartfit-stand.css' | asset_url | stylesheet_tag }}
 
-<script
-  src="{{ 'smartfit-stand.js' | asset_url }}"
-  defer="defer"
-></script>
+<script src="{{ 'smartfit-stand.js' | asset_url }}" defer></script>
 
 <div id="smartfit-stand">
 
-  <h1>FootBalance SmartFit</h1>
+  <div class="sf-home">
 
-  <p>Stand sayfası başarıyla oluşturuldu.</p>
+    <header class="sf-header">
 
-  <p data-js-status>JavaScript yükleniyor...</p>
+      {% if section.settings.logo != blank %}
+        {{
+          section.settings.logo
+          | image_url: width: 500
+          | image_tag: class: 'sf-logo', loading: 'eager'
+        }}
+      {% else %}
+        <div class="sf-logo-text">
+          FootBalance <span>SmartFit</span>
+        </div>
+      {% endif %}
 
-  <hr>
+    </header>
 
-  <h3>Shopify Ürün Kontrolü</h3>
+    <div class="sf-hero">
 
-  {% assign handles = 'smartfit-konfor,smartfit-energy,smartfit-destek' | split: ',' %}
+      {% if section.settings.hero != blank %}
+        {{
+          section.settings.hero
+          | image_url: width: 1000
+          | image_tag: loading: 'eager'
+        }}
+      {% else %}
+        <div class="sf-placeholder">
+          SmartFit Banner
+        </div>
+      {% endif %}
 
-  {% for handle in handles %}
+    </div>
 
-    {% assign smartfit_product = all_products[handle] %}
+    <div class="sf-content">
 
-    {% if smartfit_product != blank %}
+      <div class="sf-intro">
 
-      <div style="margin-bottom: 24px;">
-
-        <strong>{{ smartfit_product.title | escape }}</strong>
-
-        <p>{{ smartfit_product.price | money }}</p>
+        <h1>
+          Ayakkabın aynı.<br>
+          <span>Günün daha konforlu.</span>
+        </h1>
 
         <p>
-          Varyant sayısı:
-          {{ smartfit_product.variants.size }}
+          Konfor, hareket ve destek.<br>
+          Günlük yaşamına uygun SmartFit'i keşfet.
         </p>
 
-        {% for variant in smartfit_product.variants %}
-          <div>
-            {{ variant.title | escape }} —
-            {% if variant.available %}
-              Stokta
-            {% else %}
-              Tükendi
-            {% endif %}
-          </div>
-        {% endfor %}
+        <button
+          type="button"
+          class="sf-button sf-start-test">
+          Bana Uygun SmartFit’i Bul
+        </button>
 
       </div>
 
-    {% else %}
+      <section class="sf-collection" id="modeller">
 
-      <p>Ürün bulunamadı: {{ handle | escape }}</p>
+        <div class="sf-eyebrow">
+          SMARTFIT KOLEKSİYONU
+        </div>
 
-    {% endif %}
+        <h2>
+          Üç model. Sana uygun bir seçim.
+        </h2>
 
-  {% endfor %}
+        {% assign handles = 'smartfit-konfor,smartfit-energy,smartfit-destek' | split: ',' %}
+
+        {% for handle in handles %}
+
+          {% assign sf_product = all_products[handle] %}
+
+          {% case handle %}
+
+            {% when 'smartfit-konfor' %}
+              {% assign sf_title = 'Konfor' %}
+              {% assign sf_label = '01 · GÜNLÜK KULLANIM' %}
+              {% assign sf_color = 'Mavi tabanlık' %}
+              {% assign sf_description = 'Gün boyu ayakta olanlara özel yumuşak yastıklama ve esnek kavis desteği.' %}
+              {% assign sf_image = section.settings.konfor %}
+              {% assign sf_class = 'konfor' %}
+
+            {% when 'smartfit-energy' %}
+              {% assign sf_title = 'Energy' %}
+              {% assign sf_label = '02 · AKTİF YAŞAM' %}
+              {% assign sf_color = 'Turuncu tabanlık' %}
+              {% assign sf_description = 'Spor ve hareketli aktiviteler için dinamik yastıklama ve dengeli kavis desteği.' %}
+              {% assign sf_image = section.settings.energy %}
+              {% assign sf_class = 'energy' %}
+
+            {% when 'smartfit-destek' %}
+              {% assign sf_title = 'Destek' %}
+              {% assign sf_label = '03 · BELİRGİN DESTEK' %}
+              {% assign sf_color = 'Lacivert tabanlık' %}
+              {% assign sf_description = 'Medikal seviye güçlü kavis desteği ve dengeli basış hissi.' %}
+              {% assign sf_image = section.settings.destek %}
+              {% assign sf_class = 'destek' %}
+
+          {% endcase %}
+
+          <article class="sf-card sf-{{ sf_class }}">
+
+            <div class="sf-card-image">
+
+              {% assign display_image = sf_image | default: sf_product.featured_image %}
+
+              {% if display_image != blank %}
+                {{
+                  display_image
+                  | image_url: width: 900
+                  | image_tag: loading: 'lazy'
+                }}
+              {% endif %}
+
+            </div>
+
+            <div class="sf-card-body">
+
+              <div class="sf-card-label">
+                {{ sf_label }}
+              </div>
+
+              <h3>{{ sf_title }}</h3>
+
+              <div class="sf-card-color">
+                {{ sf_color }}
+              </div>
+
+              <p>{{ sf_description }}</p>
+
+            </div>
+
+          </article>
+
+        {% endfor %}
+
+        <button
+          type="button"
+          class="sf-button sf-start-test">
+          Hangisi Bana Uygun?
+        </button>
+
+      </section>
+
+    </div>
+
+  </div>
+
+  <div class="sf-quiz" hidden></div>
+  <div class="sf-result" hidden></div>
+  <div class="sf-cart" hidden></div>
 
 </div>
 
 {% schema %}
 {
   "name": "SmartFit Stand",
-  "settings": [],
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo ve Banner"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "SmartFit Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero",
+      "label": "Ana Banner"
+    },
+    {
+      "type": "header",
+      "content": "Ürün Görselleri"
+    },
+    {
+      "type": "image_picker",
+      "id": "konfor",
+      "label": "SmartFit Konfor"
+    },
+    {
+      "type": "image_picker",
+      "id": "energy",
+      "label": "SmartFit Energy"
+    },
+    {
+      "type": "image_picker",
+      "id": "destek",
+      "label": "SmartFit Destek"
+    }
+  ],
   "presets": [
     {
       "name": "SmartFit Stand"
