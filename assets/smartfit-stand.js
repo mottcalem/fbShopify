@@ -215,6 +215,180 @@
 
       result.dataset.model = model;
 
+      // SMARTFIT SIZE SELECTOR
+
+const productData = JSON.parse(
+  document.getElementById('smartfit-products').textContent
+);
+
+const currentProduct = productData[model];
+
+const sizeSection = document.createElement('div');
+
+sizeSection.className = 'sf-size-section';
+
+sizeSection.innerHTML = `
+  <h3>Ayakkabı numaran kaç?</h3>
+
+  <div class="sf-size-grid"></div>
+
+  <div class="sf-selection-info" hidden aria-live="polite">
+    <div class="sf-selection-name"></div>
+    <div class="sf-selection-size"></div>
+    <div class="sf-selection-price"></div>
+  </div>
+
+  <p class="sf-size-note">
+    SmartFit'i mevcut ayakkabı tabanlığının yerine
+    yerleştir. Ayakkabında yeterli alan olduğundan
+    emin ol.
+  </p>
+
+  <button
+    type="button"
+    class="sf-button sf-add-product"
+    disabled>
+    Önce numaranı seç
+  </button>
+
+  <div class="sf-size-error" role="alert"></div>
+`;
+
+const restartButton = result.querySelector('.sf-restart');
+
+restartButton.before(sizeSection);
+
+const sizeGrid = sizeSection.querySelector('.sf-size-grid');
+
+const addButton = sizeSection.querySelector('.sf-add-product');
+
+const selectionInfo = sizeSection.querySelector(
+  '.sf-selection-info'
+);
+
+const errorMessage = sizeSection.querySelector(
+  '.sf-size-error'
+);
+
+let selectedVariant = null;
+
+for (let size = 36; size <= 47; size++) {
+
+  const variant = currentProduct.variants.find(item => {
+
+    const numbers = item.title.match(/\d+/g);
+
+    if (!numbers || numbers.length < 2) return false;
+
+    return (
+      size >= Number(numbers[0]) &&
+      size <= Number(numbers[1])
+    );
+
+  });
+
+  const sizeButton = document.createElement('button');
+
+  sizeButton.type = 'button';
+  sizeButton.className = 'sf-size-item';
+  sizeButton.textContent = size;
+  sizeButton.setAttribute('aria-pressed', 'false');
+
+  if (!variant || !variant.available) {
+    sizeButton.disabled = true;
+    sizeButton.title = 'Stokta yok';
+  }
+
+  sizeButton.addEventListener('click', () => {
+
+    sizeGrid.querySelectorAll('.sf-size-item').forEach(el => {
+      el.classList.remove('selected');
+      el.setAttribute('aria-pressed', 'false');
+    });
+
+    sizeButton.classList.add('selected');
+    sizeButton.setAttribute('aria-pressed', 'true');
+
+    selectedVariant = variant;
+
+    selectionInfo.hidden = false;
+
+    selectionInfo.querySelector(
+      '.sf-selection-name'
+    ).textContent = product.name;
+
+    selectionInfo.querySelector(
+      '.sf-selection-size'
+    ).textContent = `Beden: ${variant.title}`;
+
+    selectionInfo.querySelector(
+      '.sf-selection-price'
+    ).textContent = variant.formattedPrice;
+
+    addButton.disabled = false;
+    addButton.textContent = "Bu SmartFit'i Seç";
+
+    errorMessage.textContent = '';
+
+  });
+
+  sizeGrid.appendChild(sizeButton);
+
+}
+
+if (!sizeGrid.querySelector('button:not(:disabled)')) {
+  errorMessage.textContent =
+    'Bu model için uygun stok bulunamadı.';
+}
+
+addButton.addEventListener('click', async () => {
+
+  if (!selectedVariant || addButton.disabled) return;
+
+  addButton.disabled = true;
+  addButton.textContent = 'Sepete ekleniyor...';
+
+  const root = window.Shopify?.routes?.root || '/';
+
+  try {
+
+    const response = await fetch(root + 'cart/add.js', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        items: [
+          {
+            id: selectedVariant.id,
+            quantity: 1
+          }
+        ]
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        data.description || 'Ürün sepete eklenemedi.'
+      );
+    }
+
+    window.location.href = root + 'cart';
+
+  } catch (error) {
+
+    errorMessage.textContent = error.message;
+
+    addButton.disabled = false;
+    addButton.textContent = "Bu SmartFit'i Seç";
+
+  }
+
+});
+
       result.querySelector('.sf-restart').onclick = startTest;
 
       result.querySelector('.sf-back-home').onclick = () => {
