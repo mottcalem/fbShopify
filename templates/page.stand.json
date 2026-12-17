@@ -11,7 +11,10 @@
   "sections": {
     "main": {
       "type": "smartfit-stand",
-      "settings": {}
+      "settings": {
+        "logo": "shopify://shop_images/favicon_db54bc4b-40e2-43ef-a5bd-a77a482cc941.svg",
+        "hero": "shopify://shop_images/smartfit-hero-banner.png"
+      }
     }
   },
   "order": [
