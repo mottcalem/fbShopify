@@ -6,21 +6,21 @@
 
   <div class="sf-home">
 
-    <header class="sf-header">
+<header class="sf-header">
 
-      {% if section.settings.logo != blank %}
-        {{
-          section.settings.logo
-          | image_url: width: 500
-          | image_tag: class: 'sf-logo', loading: 'eager'
-        }}
-      {% else %}
-        <div class="sf-logo-text">
-          FootBalance <span>SmartFit</span>
-        </div>
-      {% endif %}
+  {% if section.settings.logo != blank %}
+    {{
+      section.settings.logo
+      | image_url: width: 100
+      | image_tag: class: 'sf-brand-icon', loading: 'eager'
+    }}
+  {% endif %}
 
-    </header>
+  <div class="sf-brand-name">
+    FootBalance <span>SmartFit</span>
+  </div>
+
+</header>
 
     <div class="sf-hero">
 
