@@ -1,13 +1,17 @@
 {% if template.name == 'page' and template.suffix == 'stand' %}
-  {% paginate shop.metaobjects.sf_center.values by 250 %}
-    <template data-sf-page="{{ paginate.current_page }}" data-pages="{{ paginate.pages }}">
-      {% for center in shop.metaobjects.sf_center.values %}
-        {% if center.active.value and center.name.value != blank %}
-          <span data-id="{{ center.system.id }}"
-            data-ref="{{ center.affiliate_code.value | escape }}"
-            data-url="{{ center.affiliate_url.value | escape }}"></span>
-        {% endif %}
-      {% endfor %}
-    </template>
-  {% endpaginate %}
+  {% if metaobjects.sf_center.values_count > 0 %}
+    {% paginate metaobjects.sf_center.values by 250 %}
+      <template data-sf-page="{{ paginate.current_page }}" data-pages="{{ paginate.pages }}">
+        {% for center in metaobjects.sf_center.values %}
+          {% if center.active.value and center.name.value != blank %}
+            <span data-id="{{ center.system.id }}"
+              data-ref="{{ center.affiliate_code.value | escape }}"
+              data-url="{{ center.affiliate_url.value | escape }}"></span>
+          {% endif %}
+        {% endfor %}
+      </template>
+    {% endpaginate %}
+  {% else %}
+    <template data-sf-page="1" data-pages="1"></template>
+  {% endif %}
 {% endif %}
