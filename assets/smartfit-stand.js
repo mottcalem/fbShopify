@@ -101,7 +101,7 @@
 
       quiz.querySelector('.sf-back').onclick = () => {
         if (index === 0) {
-          showScreen(home);
+          if (!referral?.back()) showScreen(home);
         } else {
           renderQuestion(index - 1);
         }
@@ -118,6 +118,7 @@
           });
 
           setTimeout(() => {
+            if (!quiz.contains(button) || quiz.hidden) return;
             if (index === 0) {
               renderQuestion(1);
             } else {
@@ -389,10 +390,11 @@ addButton.addEventListener('click', async () => {
 
 });
 
-      result.querySelector('.sf-restart').onclick = startTest;
+      result.querySelector('.sf-restart').onclick = referral?.restart || startTest;
 
       result.querySelector('.sf-back-home').onclick = () => {
-        showScreen(home);
+        if (referral) referral.home();
+        else showScreen(home);
 
         app.querySelector('#modeller').scrollIntoView({
           behavior: 'smooth'
@@ -400,8 +402,14 @@ addButton.addEventListener('click', async () => {
       };
     }
 
+    const referral = window.smartFitReferral?.({
+      app, quiz, startTest,
+      showPicker: () => showScreen(quiz),
+      goHome: () => showScreen(home)
+    });
+
     app.querySelectorAll('.sf-start-test').forEach(button => {
-      button.addEventListener('click', startTest);
+      button.addEventListener('click', referral?.enter || startTest);
     });
   }
 

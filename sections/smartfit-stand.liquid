@@ -1,5 +1,8 @@
 {{ 'smartfit-stand.css' | asset_url | stylesheet_tag }}
 
+{% if template.name == 'page' and template.suffix == 'stand' %}
+  <script src="{{ 'smartfit-referral.js' | asset_url }}" defer></script>
+{% endif %}
 <script src="{{ 'smartfit-stand.js' | asset_url }}" defer></script>
 
 <div id="smartfit-stand">

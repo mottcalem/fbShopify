@@ -1,0 +1,22 @@
+{% if template.name == 'page' and template.suffix == 'stand' %}
+  {% paginate shop.metaobjects.sf_trainer.values by 250 %}
+    <template data-sf-page="{{ paginate.current_page }}" data-pages="{{ paginate.pages }}">
+      {% for trainer in shop.metaobjects.sf_trainer.values %}
+        {% assign center = trainer.center.value %}
+        {% if trainer.active.value and center.active.value and trainer.full_name.value != blank %}
+          <span data-id="{{ trainer.system.id }}"
+            data-center="{{ center.system.id }}"
+            data-ref="{{ trainer.affiliate_code.value | escape }}"
+            data-url="{{ trainer.affiliate_url.value | escape }}"
+            data-name="{{ trainer.full_name.value | escape }}"
+            data-title="{{ trainer.job_title.value | default: 'Eğitmen' | escape }}"
+            data-order="{{ trainer.sort_order.value | default: 0 }}"
+            {% if trainer.photo.value != blank %}
+              data-photo="{{ trainer.photo.value | image_url: width: 144, height: 144, crop: 'center' | escape }}"
+            {% endif %}
+          ></span>
+        {% endif %}
+      {% endfor %}
+    </template>
+  {% endpaginate %}
+{% endif %}

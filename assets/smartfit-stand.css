@@ -618,3 +618,54 @@ body:has(#smartfit-stand) #MainContent {
   background: transparent;
   color: #18335c;
 }
+/* Only expand the stand while multiple trainers are visible. */
+#smartfit-stand:has(.sf-quiz:not([hidden]) .sf-trainers > :nth-child(2)) {
+  max-width: 860px;
+}
+#smartfit-stand .sf-picker .sf-quiz-heading {
+  text-align: center;
+  max-width: 390px;
+  margin: 32px auto 24px;
+}
+#smartfit-stand .sf-trainers {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+#smartfit-stand .sf-trainer {
+  gap: 12px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+#smartfit-stand .sf-trainer:active { transform: scale(.98); }
+#smartfit-stand .sf-trainer .sf-radio { margin-left: auto; }
+#smartfit-stand .sf-avatar {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 50%;
+  background: #e4eeef;
+  color: var(--sf-button);
+  font-weight: 700;
+  overflow: hidden;
+}
+#smartfit-stand .sf-avatar img { width: 100%; height: 100%; object-fit: cover; }
+#smartfit-stand .sf-trainer small {
+  display: block;
+  color: var(--sf-secondary);
+  font-size: 14px;
+  font-weight: 400;
+}
+#smartfit-stand .sf-picker .sf-skip {
+  display: block;
+  margin: 12px auto;
+  min-height: 48px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#smartfit-stand .sf-picker button:focus-visible {
+  outline: 2px solid var(--sf-button);
+  outline-offset: 3px;
+}
